@@ -1,7 +1,9 @@
 import { Router } from "express";
 import StockService from "../services/StockService.js";
+import authMiddleware from "../middleware/authMiddleware.js";
 
 const router = Router();
+router.use(authMiddleware);
 const stockService = new StockService();
 
 /**

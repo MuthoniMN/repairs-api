@@ -20,7 +20,12 @@ class AuthService {
     }
 
     async login(email: string, password: string): Promise<{ user: User; accessToken: string; refreshToken: string } | null> {
-        const user = await this.userRepository.findOne({ where: { email }, select: { password: true } });
+        const user = await this.userRepository
+            .createQueryBuilder("user")
+            .addSelect("user.password") // include hidden password
+            .leftJoinAndSelect("user.role", "role") // join role relation
+            .where("user.email = :email", { email })
+            .getOne();
         console.log(user);
 
 
@@ -196,7 +201,7 @@ class AuthService {
         const accessSecret = process.env.JWT_SECRET_KEY || 'fallback-access-secret';
         const refreshSecret = process.env.JWT_REFRESH_KEY || 'fallback-refresh-secret';
 
-        const accessToken = jwt.sign(payload, accessSecret, { expiresIn: '15m' }); // Access token expires in 15 minutes
+        const accessToken = jwt.sign(payload, accessSecret, { expiresIn: '1d' }); // Access token expires in 15 minutes
         const refreshToken = jwt.sign(payload, refreshSecret, { expiresIn: '7d' }); // Refresh token expires in 7 days
 
         return { accessToken, refreshToken };

@@ -5,8 +5,10 @@ import {
     validateUpdateExpense,
     handleValidationErrors
 } from "../middleware/validationMiddleware.js";
+import authMiddleware from "../middleware/authMiddleware.js";
 
 const router = Router();
+router.use(authMiddleware);
 const expenseService = new ExpenseService();
 
 /**

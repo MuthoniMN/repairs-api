@@ -1,7 +1,9 @@
 import { Router } from "express";
 import SupplierService from "../services/SupplierService.js";
+import authMiddleware from "../middleware/authMiddleware.js";
 
 const router = Router();
+router.use(authMiddleware);
 const supplierService = new SupplierService();
 
 /**

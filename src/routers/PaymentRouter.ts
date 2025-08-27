@@ -5,8 +5,10 @@ import {
     validateUpdatePayment,
     handleValidationErrors
 } from "../middleware/validationMiddleware.js";
+import authMiddleware from "../middleware/authMiddleware.js";
 
 const router = Router();
+router.use(authMiddleware);
 const paymentService = new PaymentService();
 
 /**

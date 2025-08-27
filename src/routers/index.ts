@@ -15,9 +15,14 @@ import RolePermissionRouter from "./RolePermissionRouter.js";
 import StockRouter from "./StockRouter.js";
 import SupplierRouter from "./SupplierRouter.js";
 import DashboardService from "../services/DashboardService.js";
+import authMiddleware from "../middleware/authMiddleware.js";
 
 const router = Router();
 const dashboardService = new DashboardService();
+
+router.use("/auth", AuthRouter);
+// Apply auth middleware to all routes except auth routes
+router.use(authMiddleware);
 
 // Mount all routers
 router.use("/products", ProductRouter);
@@ -28,7 +33,6 @@ router.use("/clients", ClientRouter);
 router.use("/contractors", ContractorRouter);
 router.use("/users", UserRouter);
 router.use("/invites", InviteRouter);
-router.use("/auth", AuthRouter);
 router.use("/sales", SaleRouter);
 router.use("/company", CompanyRouter);
 router.use("/jobs", JobRouter);

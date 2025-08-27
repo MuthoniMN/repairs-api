@@ -156,6 +156,41 @@ export class CompanyService {
         }
     }
 
+    async getAllContacts() {
+        try {
+            const contacts = await this.contactInfoRepository.find({
+                relations: ['company'],
+                order: { created_at: 'DESC' }
+            });
+            return contacts;
+        } catch (error: any) {
+            throw new Error(`Failed to get all contacts: ${error.message}`);
+        }
+    }
+
+    async createContacts(contactsData: Partial<ContactInfo>[]) {
+        try {
+            let company = await this.companyRepository.findOne({
+                where: {}
+            });
+
+            if (!company) {
+                company = await this.createDefaultCompany();
+            }
+
+            const contacts = contactsData.map(contactData =>
+                this.contactInfoRepository.create({
+                    ...contactData,
+                    company
+                })
+            );
+
+            return await this.contactInfoRepository.save(contacts);
+        } catch (error: any) {
+            throw new Error(`Failed to create contacts: ${error.message}`);
+        }
+    }
+
     private async createDefaultCompany() {
         try {
             const defaultCompany = this.companyRepository.create({

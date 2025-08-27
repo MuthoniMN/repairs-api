@@ -3,11 +3,13 @@ import ProductService from "../services/ProductService.js";
 import UploadService from "../services/UploadService.js";
 import multer from "multer";
 import { generateSlug } from "../utils/index.js";
+import authMiddleware from "../middleware/authMiddleware.js";
 
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
 
 const router = Router();
+router.use(authMiddleware);
 const productService = new ProductService();
 const uploadService = new UploadService();
 

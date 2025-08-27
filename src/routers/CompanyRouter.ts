@@ -4,6 +4,7 @@ import authMiddleware from "../middleware/authMiddleware.js";
 import roleMiddleware from "../middleware/roleMiddleware.js";
 
 const router = Router();
+router.use(authMiddleware);
 const companyService = new CompanyService();
 
 /**
@@ -74,6 +75,37 @@ router.put("/", authMiddleware, roleMiddleware(['admin']), async (req: any, res:
 
 /**
  * @swagger
+ * /company/contacts:
+ *   get:
+ *     summary: Get all company contacts
+ *     tags: [Company]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: List of all company contacts
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/ContactInfo'
+ *       401:
+ *         description: Unauthorized
+ *       500:
+ *         description: Internal server error
+ */
+router.get("/contacts", authMiddleware, async (req: any, res: any) => {
+    try {
+        const contacts = await companyService.getAllContacts();
+        res.json(contacts);
+    } catch (error: any) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+/**
+ * @swagger
  * /company/contact:
  *   post:
  *     summary: Add contact information
@@ -109,6 +141,56 @@ router.post("/contact", authMiddleware, roleMiddleware(['admin']), async (req: a
         const contactInfoData = req.body;
         const contactInfo = await companyService.addContactInfo(contactInfoData);
         res.json(contactInfo);
+    } catch (error: any) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+/**
+ * @swagger
+ * /company/contacts:
+ *   post:
+ *     summary: Create multiple contacts
+ *     tags: [Company]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: array
+ *             items:
+ *               type: object
+ *               required:
+ *                 - phoneNumber
+ *                 - email
+ *               properties:
+ *                 phoneNumber:
+ *                   type: string
+ *                 ussdCode:
+ *                   type: string
+ *                 email:
+ *                   type: string
+ *     responses:
+ *       201:
+ *         description: Contacts created successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/ContactInfo'
+ *       401:
+ *         description: Unauthorized
+ *       500:
+ *         description: Internal server error
+ */
+router.post("/contacts", authMiddleware, roleMiddleware(['admin']), async (req: any, res: any) => {
+    try {
+        const contactsData = req.body;
+        const contacts = await companyService.createContacts(contactsData);
+        res.status(201).json(contacts);
     } catch (error: any) {
         res.status(500).json({ error: error.message });
     }

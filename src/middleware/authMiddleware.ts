@@ -12,8 +12,10 @@ const authMiddleware = (req: Request, res: Response, next: NextFunction) => {
         return res.status(401).json({ error: "No token provided" });
     }
 
-    jwt.verify(token, process.env.JWT_SECRET_KEY || 'fallback-secret', (err, decoded) => {
+    jwt.verify(token, process.env.JWT_SECRET_KEY || 'fallback-access-secret', (err, decoded) => {
         if (err) {
+            console.log(err);
+
             return res.status(403).json({ error: "Failed to authenticate token" });
         }
 

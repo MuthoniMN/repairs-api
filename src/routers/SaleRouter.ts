@@ -2,11 +2,13 @@ import { Router } from "express";
 import SaleService from "../services/SaleService.js";
 import UploadService from "../services/UploadService.js";
 import multer from "multer";
+import authMiddleware from "../middleware/authMiddleware.js";
 
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
 
 const router = Router();
+router.use(authMiddleware);
 const saleService = new SaleService();
 const uploadService = new UploadService();
 

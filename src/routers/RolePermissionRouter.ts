@@ -1,8 +1,10 @@
 import { Router } from "express";
 import RoleService from "../services/RoleService.js";
 import PermissionService from "../services/PermissionService.js";
+import authMiddleware from "../middleware/authMiddleware.js";
 
 const router = Router();
+router.use(authMiddleware);
 const roleService = new RoleService();
 const permissionService = new PermissionService();
 
