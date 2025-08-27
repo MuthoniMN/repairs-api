@@ -1,4 +1,4 @@
-import { Column, Entity, OneToMany, OneToOne } from "typeorm"
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne } from "typeorm"
 import { Base } from "./base.model.js";
 import type { Job, User, Sale } from "./index.js";
 
@@ -19,7 +19,8 @@ export class Client extends Base {
     @OneToMany('Job', (job: Job) => job.client)
     jobs: Job[]
 
-    @OneToOne('User', (user: User) => user.jobs, { nullable: true })
+    @ManyToOne('User', (user: User) => user.jobs, { nullable: true })
+    @JoinColumn({ name: 'user_id' })
     added_by: User
 
     @OneToMany('Sale', (sale: Sale) => sale.client)

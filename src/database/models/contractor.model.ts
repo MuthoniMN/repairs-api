@@ -1,4 +1,4 @@
-import { Column, Entity, ManyToOne, OneToMany } from "typeorm"
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from "typeorm"
 import { Base } from "./base.model.js";
 import type { User, JobCard, Expense } from "./index.js";
 
@@ -51,5 +51,6 @@ export class Contractor extends Base {
     cards: JobCard[]
 
     @OneToMany('Expense', (exp: Expense) => exp.contractor)
+    @JoinColumn({ name: 'expense_id' })
     payments: Expense[]
 }

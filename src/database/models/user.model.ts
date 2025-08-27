@@ -1,6 +1,6 @@
 import { BeforeInsert, BeforeUpdate, Column, Entity, ManyToOne, OneToMany, } from "typeorm"
 import { Base } from "./base.model.js";
-import type { Role, Job, Client, JobCard, Contractor, Product, Supplier, Sale, Invoice } from "./index.js";
+import type { Role, Job, Client, JobCard, Contractor, Product, Supplier, Sale, Invoice, Invite } from "./index.js";
 import * as bcrypt from "bcrypt";
 
 @Entity('users')
@@ -46,6 +46,9 @@ export class User extends Base {
 
     @OneToMany('Invoice', (inv: Invoice) => inv.generated_by)
     invoices: Invoice[]
+
+    @OneToMany('Invite', (inv: Invite) => inv.invited_by)
+    invites: Invite[]
 
     @BeforeInsert()
     @BeforeUpdate()

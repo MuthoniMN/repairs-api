@@ -3,7 +3,6 @@ import * as dotenv from "dotenv";
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 
-// 👇 Recreate __dirname for ESM
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
@@ -16,9 +15,16 @@ export const AppDataSource = new DataSource({
     username: process.env.DB_USER || "postgres",
     password: process.env.DB_PASS || "password",
     database: process.env.DB_NAME || "repair_system",
+    ssl: process.env.NODE_ENV === 'production' ? {
+        rejectUnauthorized: false
+    } : false,
 
-    entities: [__dirname + "/database/models/*.model.{ts,js}"],
-    migrations: [__dirname + "/database/migrations/*.{ts,js}"],
+    // 🔧 Fixed glob patterns
+    entities: [
+        join(__dirname, "database/models/*.model.{ts,js}"),
+        join(__dirname, "database/models/**/*.model.{ts,js}") // Include subdirectories
+    ],
+    migrations: [join(__dirname, "database/*.{ts,js}")],
 
     synchronize: false,
     logging: process.env.NODE_ENV === "development",

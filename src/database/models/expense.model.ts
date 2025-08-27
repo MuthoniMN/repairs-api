@@ -1,6 +1,6 @@
-import { Entity, Column, ManyToOne } from "typeorm";
+import { Entity, Column, ManyToOne, OneToMany } from "typeorm";
 import { Base } from "./base.model.js";
-import type { Supplier, Contractor } from "./index.js";
+import type { Supplier, Contractor, JobCard, Stock } from "./index.js";
 
 @Entity('expenses')
 export class Expense extends Base {
@@ -18,4 +18,11 @@ export class Expense extends Base {
 
     @ManyToOne('Contractor', (c: Contractor) => c.payments, { nullable: true })
     contractor?: Contractor;
+
+    @OneToMany('JobCard', (s: JobCard) => s.payment, { nullable: true })
+    jobCard?: JobCard;
+
+    @OneToMany('Stock', (c: Stock) => c.payment, { nullable: true })
+    stock?: Stock;
+
 }

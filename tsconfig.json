@@ -2,12 +2,12 @@
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
     // File Layout
-    "rootDir": "./",
-    "outDir": "./dist",
+    "rootDir": "src",
+    "outDir": "dist",
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "target": "ES2020",
-    "module": "ES2020",
+    "target": "es2020",
+    "module": "esnext",
     "moduleResolution": "node",
     "types": [],
     // For nodejs:
@@ -39,10 +39,16 @@
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "strictPropertyInitialization": false,
-    "allowSyntheticDefaultImports": true
+    "allowSyntheticDefaultImports": true,
+    // "allowImportingTsExtensions": true,
+    // "noEmit": true,
+    "allowJs": true
   },
   "include": [
     "src/**/*.ts",
     "src/data-source.ts"
+  ],
+  "exclude": [
+    "node_modules/**"
   ]
 }

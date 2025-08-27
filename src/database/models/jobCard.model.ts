@@ -1,6 +1,6 @@
-import { Column, Entity, ManyToOne, OneToMany } from "typeorm"
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne } from "typeorm"
 import { Base } from "./base.model.js";
-import type { Job, User, Contractor, Attachment } from "./index.js";
+import type { Job, User, Contractor, Attachment, Invoice, Expense } from "./index.js";
 
 enum CardStatus {
     'DRAFT' = 'draft',
@@ -27,7 +27,7 @@ export class JobCard extends Base {
     })
     status: string
 
-    @Column({ type: 'int' })
+    @Column({ type: 'float' })
     price: number
 
     @ManyToOne('Job', (job: Job) => job.client, { nullable: true })
@@ -41,4 +41,11 @@ export class JobCard extends Base {
 
     @OneToMany('Attachment', (attach: Attachment) => attach.card)
     attachments: Attachment[]
+
+    @ManyToOne('Invoice', (invoice: Invoice) => invoice.cards)
+    invoice: Invoice
+
+    @OneToOne('Expense', (e: Expense) => e.jobCard, { nullable: true })
+    @JoinColumn({ name: 'expense_id' })
+    payment: Expense
 }

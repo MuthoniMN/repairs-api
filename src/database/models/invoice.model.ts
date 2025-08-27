@@ -25,10 +25,10 @@ export class Invoice extends Base {
     @Column({ type: 'date' })
     last_paid_on: Date
 
-    @Column({ type: 'int' })
+    @Column({ type: 'float' })
     tax: number
 
-    @Column({ type: 'int' })
+    @Column({ type: 'float' })
     total: number
 
     @Column({
@@ -44,7 +44,7 @@ export class Invoice extends Base {
     @OneToMany('Sale', (sale: Sale) => sale.invoice)
     sales: Sale[]
 
-    @OneToMany('JobCard', (card: JobCard) => card.attachments)
+    @OneToMany('JobCard', (card: JobCard) => card.invoice)
     cards: JobCard[]
 
     @ManyToOne('User', (user: User) => user.invoices)

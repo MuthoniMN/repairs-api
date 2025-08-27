@@ -1,4 +1,4 @@
-import { Column, Entity, OneToMany, OneToOne } from "typeorm"
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne } from "typeorm"
 import { Base } from "./base.model.js";
 import type { User, Client, Sale, Invoice } from "./index.js";
 
@@ -30,12 +30,14 @@ export class Job extends Base {
     slug: string
 
     @Column({
+        type: 'enum',
         enum: JobStatus,
         default: JobStatus.PENDING
     })
     status: string
 
     @Column({
+        type: 'enum',
         enum: JobPriority,
         default: JobPriority.HIGH
     })
@@ -44,10 +46,12 @@ export class Job extends Base {
     @Column({ type: 'date' })
     due_date: Date
 
-    @OneToOne('User', (user: User) => user.jobs, { nullable: true })
+    @ManyToOne('User', (user: User) => user.jobs, { nullable: true })
+    @JoinColumn({ name: 'added_by_id' })
     added_by: User
 
-    @OneToOne('Client', (client: Client) => client.jobs, { nullable: true })
+    @ManyToOne('Client', (client: Client) => client.jobs, { nullable: true })
+    @JoinColumn({ name: 'client_id' })
     client: Client
 
     @OneToMany('Sale', (sale: Sale) => sale.job)
